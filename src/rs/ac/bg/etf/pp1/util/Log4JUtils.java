@@ -1,4 +1,4 @@
-package java.rs.ac.bg.etf.pp1.util;
+package rs.ac.bg.etf.pp1.util;
 
 import java.io.File;
 import java.net.URL;
@@ -16,7 +16,7 @@ public class Log4JUtils {
     }
 
     public URL findLoggerConfigFile() {
-        return Thread.currentThread().getContextClassLoader().getResource("log4j.xml");
+        return Thread.currentThread().getContextClassLoader().getResource("config/log4j.xml");
     }
 
     public void prepareLogFile(Logger root) {

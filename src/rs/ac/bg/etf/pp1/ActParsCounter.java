@@ -1,4 +1,4 @@
-package java.rs.ac.bg.etf.pp1;
+package rs.ac.bg.etf.pp1;
 
 import gen.rs.ac.bg.etf.pp1.ast.VisitorAdaptor;
 

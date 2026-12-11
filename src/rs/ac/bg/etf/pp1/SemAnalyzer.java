@@ -1,4 +1,4 @@
-package java.rs.ac.bg.etf.pp1;
+package rs.ac.bg.etf.pp1;
 
 import java.util.ArrayList;
 

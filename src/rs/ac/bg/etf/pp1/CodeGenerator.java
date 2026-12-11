@@ -1,4 +1,4 @@
-package java.rs.ac.bg.etf.pp1;
+package rs.ac.bg.etf.pp1;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +76,7 @@ public class CodeGenerator extends VisitorAdaptor {
     public void visit(MethodRetAndName_Void methodRetAndName_Void) {
         // cuvamo adresu sa koje krece metoda
         methodRetAndName_Void.obj.setAdr(Code.pc);
-        if(methodRetAndName_Void.getI1().equalsIgnoreCase("main"))
+        if(methodRetAndName_Void.getI1().equalsIgnoreCase("main/resources/config"))
             this.mainPc = Code.pc;
 
         int locals = methodRetAndName_Void.obj.getLocalSymbols().size();
