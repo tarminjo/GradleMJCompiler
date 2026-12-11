@@ -1,7 +1,8 @@
 
-package rs.ac.bg.etf.pp1;
+package gen;
 
 import java_cup.runtime.Symbol;
+import gen.rs.ac.bg.etf.pp1.sym;
 
 %%
 
@@ -22,6 +23,7 @@ import java_cup.runtime.Symbol;
 %}
 
 %cup
+%public
 %line
 %column
 
@@ -60,7 +62,6 @@ import java_cup.runtime.Symbol;
 "--"		{ return new_symbol(sym.DECR, yytext()); }
 "*"			{ return new_symbol(sym.MULT, yytext()); }
 "/"			{ return new_symbol(sym.DIV, yytext()); }
-"%"			{ return new_symbol(sym.MOD, yytext()); }
 "=="		{ return new_symbol(sym.EQUAL, yytext()); }
 "!="		{ return new_symbol(sym.NOTEQUAL, yytext()); }
 ">"			{ return new_symbol(sym.GREATER, yytext()); }
@@ -69,8 +70,6 @@ import java_cup.runtime.Symbol;
 "<="		{ return new_symbol(sym.LESSEQUAL, yytext()); }
 "&&"		{ return new_symbol(sym.LOGAND, yytext()); }
 "||"		{ return new_symbol(sym.LOGOR, yytext()); }
-"?"			{ return new_symbol(sym.QUESTION, yytext()); }
-"=>"		{ return new_symbol(sym.ARROW, yytext()); }
 
 
 ";"			{ return new_symbol(sym.SEMI, yytext()); }
@@ -97,4 +96,3 @@ import java_cup.runtime.Symbol;
 
 
 . 								{ System.err.println("Leksicka greska ("+yytext()+") u liniji"+(yyline+1)); }
-

@@ -48,7 +48,7 @@ tasks.register<JavaExec>("generateLexer") {
     )
 
     inputs.file("src/spec/MJLexer.flex")
-    outputs.file("src/gen/MJScanner.java")
+    outputs.file("src/gen/Yylex.java")
 }
 
 tasks.register<Exec>("generateParser") {
@@ -83,23 +83,17 @@ tasks.register<Exec>("generateParser") {
     )
 
     doLast {
-
-    val astDir = file("$genDir/$groupDir/ast")
-
-    fileTree(astDir).forEach { generatedFile ->
-
-        if (generatedFile.isFile) {
-
-            val oldText = generatedFile.readText()
-
-            val newText = oldText.replace(
-                "src.gen.$groupId.ast",
-                "$groupId.ast"
-            )
-
-            generatedFile.writeText(newText)
+        val astDir = file("$genDir/$groupDir/ast")
+        fileTree(astDir).forEach { generatedFile ->
+            if (generatedFile.isFile) {
+                val oldText = generatedFile.readText()
+                val newText = oldText.replace(
+                    "src.gen.$groupId.ast",
+                    "gen.$groupId.ast"
+                )
+                generatedFile.writeText(newText)
+            }
         }
-    }
     }
 
     inputs.file("$specDir/MJParser.cup")
